@@ -12,6 +12,7 @@
     ['philosophy', 'Teaching Philosophy'],
     ['journey', 'Academic Journey'],
     ['research', 'Research & Academic Writing'],
+    ['practicals', 'Academic Practicals & Assignments'],
     ['internship', 'Internship & Field Experiences'],
     ['achievements', 'Achievements & Certifications'],
     ['goals', 'Future Goals & Action Plan'],
@@ -147,6 +148,7 @@
   /* ---------- Gallery filter ---------- */
   var filterBtns = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
   var galleryItems = Array.prototype.slice.call(document.querySelectorAll('.gallery-item'));
+  var pracFigures = Array.prototype.slice.call(document.querySelectorAll('.prac-figure'));
   var galleryStatus = document.getElementById('galleryStatus');
 
   function applyFilter(cat) {
@@ -196,8 +198,8 @@
     lbCount.textContent = 'Image ' + (lbIndex + 1) + ' of ' + lbList.length;
     lbPrivacy.hidden = item.getAttribute('data-privacy') !== '1';
   }
-  function openLightbox(item) {
-    lbList = visibleGalleryItems();
+  function openLightbox(item, list) {
+    lbList = list || visibleGalleryItems();
     lbIndex = lbList.indexOf(item);
     if (lbIndex === -1) return;
     lastFocus = document.activeElement;
@@ -224,6 +226,10 @@
   galleryItems.forEach(function (item) {
     var btn = item.querySelector('.gallery-btn');
     if (btn) { btn.addEventListener('click', function () { openLightbox(item); }); }
+  });
+  pracFigures.forEach(function (item) {
+    var btn = item.querySelector('.prac-shot');
+    if (btn) { btn.addEventListener('click', function () { openLightbox(item, pracFigures); }); }
   });
   if (lightbox) {
     lbClose.addEventListener('click', closeLightbox);
